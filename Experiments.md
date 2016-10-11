@@ -50,3 +50,7 @@ This page lists some simple experiments, in the form of SQL statements run again
     select count(*) from urls;
     select count(*) from sessions;
     select count(distinct hostname) from urls;
+
+## Check for URLs with [USERNAME] token
+
+    select url from urls where url like '%[USERNAME]%';
