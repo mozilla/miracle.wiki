@@ -2,19 +2,19 @@ For a full list of experiments we have run on the contributed data, please see h
 
 This page lists some simple experiments, in the form of SQL statements run against the database without any additional code or logic.
 
-## Top 10 Domains by Cumulative Session Count
+## Top 20 Domains by Cumulative Session Count
 
     select u.hostname, count(s.id)
     from sessions s inner join urls u on s.url_id = u.id
     group by u.hostname
-    order by count(s.id) desc limit 10;
+    order by count(s.id) desc limit 20;
 
-## Top 10 Domains by Cumulative Session Duration
+## Top 20 Domains by Cumulative Session Duration
 
     select u.hostname, sum(s.duration)
     from sessions s inner join urls u on s.url_id = u.id
     group by u.hostname
-    order by sum(s.duration) desc limit 10;
+    order by sum(s.duration) desc limit 20;
 
 ## Top 20 URLs by Unique Users
 
